@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-17">
+		<attributes>
+			<attribute name="module" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="src" path="src"/>
+	<classpathentry kind="src" path="common"/>
+	<classpathentry kind="src" path=".apt_generated">
+		<attributes>
+			<attribute name="optional" value="true"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="C:/kimhyeon/workspase/tools/sts-4.28.1.RELEASE/lombok.jar"/>
+	<classpathentry kind="lib" path="C:/kimhyeon/workspase/tools/sts-4.28.1.RELEASE/mariadb-java-client-3.5.6.jar"/>
+	<classpathentry kind="lib" path="C:/kimhyeon/workspase/tools/sts-4.28.1.RELEASE/HikariCP-5.1.0.jar"/>
+	<classpathentry kind="lib" path="C:/kimhyeon/workspase/tools/sts-4.28.1.RELEASE/slf4j-api-2.0.9.jar"/>
+	<classpathentry kind="output" path="bin"/>
+</classpath>
