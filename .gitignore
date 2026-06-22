@@ -1,0 +1,19 @@
+# Compiled class file
+bin/
+*.class
+
+# Log and Offset files (Runtime generated)
+common/log/
+common/offset/
+common/
+
+# Eclipse files
+.settings/
+.classpath
+.project
+.factorypath
+.apt_generated/
+
+# OS metadata
+.DS_Store
+Thumbs.db

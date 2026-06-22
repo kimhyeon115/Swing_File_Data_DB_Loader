@@ -53,36 +53,46 @@ public class DataTask implements Runnable {
                 return;
             }
             
+            StringBuilder runSummary = new StringBuilder("\n[배치 실행 요약]\n");
+            
             for (Logger logger : loggers) {
             	
             	List<Sensor> sensors = loggerRepository.findSensors(logger.getId());
         		
         		if (sensors.isEmpty()) {
         			logService.log(DateTimeUtil.getFormattedCurrentTime(), logger.getCode(), "조회된 Sensor(센서) 정보가 없습니다", false);
-        			logService.log("---- 업로드 종료 ----\n", null, null, false);
-        			return;
+        			runSummary.append("- ").append(logger.getCode()).append(": 센서 정보 없음\n");
+        			rotationService.rotateFile(logger, fileService);
+        			continue;
         		}
             	
                 List<String> lines = fileService.readNewRecords(logger);
                 
                 if (lines == null) {
                 	rotationService.rotateFile(logger, fileService);
+                	runSummary.append("- ").append(logger.getCode()).append(": 파일 로드 실패\n");
                 	continue;
                 }
                 
                 if (lines.isEmpty()) {
                 	logService.log(DateTimeUtil.getFormattedCurrentTime(), logger.getCode(), "새로운 데이터 없음", false);
+                	runSummary.append("- ").append(logger.getCode()).append(": 새 데이터 없음\n");
                 } else {
                     List<DataRecord> records = parseService.parse(logger, lines, sensors);
                     
-                    if (records != null) {
+                    if (records != null && !records.isEmpty()) {
                     	uploadToDatabase(records, logger);
                     	logService.log(DateTimeUtil.getFormattedCurrentTime(), logger.getCode(), "데이터 업로드 성공", false);
+                    	runSummary.append("- ").append(logger.getCode()).append(": ").append(records.size()).append("건 업로드 완료\n");
+                    } else {
+                    	runSummary.append("- ").append(logger.getCode()).append(": 파싱 데이터 없음\n");
                     }
                 }
 
                 rotationService.rotateFile(logger, fileService);
             }
+            
+            logService.log(runSummary.toString(), null, null, false);
 			
 		} catch (Exception e) {
 			logService.log(DateTimeUtil.getFormattedCurrentTime(), "데이터 업로드 실패", e.getMessage(), true);

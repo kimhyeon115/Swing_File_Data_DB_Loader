@@ -22,12 +22,11 @@ public class LoggerRepository {
 
     
     public List<Logger> findLoggers() {
-        List<Logger> list = new ArrayList<>();
- 
         try (Connection conn = DBConfig.getDataSource().getConnection();
              PreparedStatement ps = conn.prepareStatement(Q_LOGGER);
              ResultSet rs = ps.executeQuery()) {
 
+            List<Logger> list = new ArrayList<>();
             while (rs.next()) {
                 list.add(new Logger(
                     rs.getInt("ID"),
@@ -35,36 +34,35 @@ public class LoggerRepository {
                     rs.getString("FILE_PATH")
                 ));
             }
+            return list;
         } catch (Exception e) {
             e.printStackTrace();
+            return java.util.Collections.emptyList();
         }
-        
-        return list;
     }
 
     
     public List<Sensor> findSensors(int loggerId) {
-        List<Sensor> list = new ArrayList<>();
-
         try (Connection conn = DBConfig.getDataSource().getConnection();
              PreparedStatement ps = conn.prepareStatement(Q_SENSOR)) {
 
             ps.setInt(1, loggerId);
-            ResultSet rs = ps.executeQuery();
-
-            while (rs.next()) {
-                list.add(new Sensor(
-                    rs.getInt("ID"),
-                    rs.getInt("LOGGER_ID"),
-                    rs.getString("NM_DIST_OBSV"),
-                    rs.getInt("SEN_ORDER")
-                ));
+            try (ResultSet rs = ps.executeQuery()) {
+                List<Sensor> list = new ArrayList<>();
+                while (rs.next()) {
+                    list.add(new Sensor(
+                        rs.getInt("ID"),
+                        rs.getInt("LOGGER_ID"),
+                        rs.getString("NM_DIST_OBSV"),
+                        rs.getInt("SEN_ORDER")
+                    ));
+                }
+                return list;
             }
         } catch (Exception e) {
             e.printStackTrace();
+            return java.util.Collections.emptyList();
         }
-        
-        return list;
     }
     
     

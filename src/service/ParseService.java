@@ -19,7 +19,9 @@ public class ParseService {
 
 	
 	public List<DataRecord> parse(Logger lg, List<String> lines, List<Sensor> sensors) {
-		
+		if (lines == null || lines.isEmpty() || sensors == null || sensors.isEmpty()) {
+			return java.util.Collections.emptyList();
+		}
         List<DataRecord> list = new ArrayList<>();
 
         for (String line : lines) {
